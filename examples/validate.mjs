@@ -1,4 +1,4 @@
-// Run: node validate.mjs  -> prints success:true for a good spec and the list of allowed component names for a bad one.
+// Run: node validate.mjs  -> prints true, false, true (a good spec passes; a misspelled component is rejected).
 import { catalog } from "@bedda/workspace-catalog";
 const spec = {
   root: "page",
@@ -9,6 +9,9 @@ const spec = {
     t: { type: "Text", props: { text: "3 of 5 done" }, children: [] },
   },
 };
-console.log(JSON.stringify(catalog.validate(spec), null, 1).slice(0, 600));
-const bad = structuredClone(spec); bad.elements.t.type = "Textt";
-console.log(JSON.stringify(catalog.validate(bad)).slice(0, 400));
+console.log(catalog.validate(spec).success); // true
+const bad = structuredClone(spec);
+bad.elements.t.type = "Textt"; // a model's typo
+const r = catalog.validate(bad);
+console.log(r.success); // false
+console.log(r.error.message.includes('"Textt"') || r.error.message.includes("PageHeader")); // true: the error lists the allowed names

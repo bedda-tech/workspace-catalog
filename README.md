@@ -43,8 +43,7 @@ spec.elements.t.type = "Textt";                        // a model's typo
 console.log(catalog.validate(spec).success);          // false: "Textt" is not one of the allowed component names
 ```
 
-Output of the real run: `success: true` for the first spec, then `{"success":false, ...}` with the list of allowed
-component names for the second.
+Real output: `true`, then `false`, then `true` (the error message lists the allowed component names).
 
 ## Example 2: render it (what the screenshot above is)
 
