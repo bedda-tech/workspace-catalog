@@ -17,7 +17,8 @@
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "examples"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -28,9 +29,9 @@
     "url": "git+https://github.com/bedda-tech/workspace-catalog.git"
   },
   "peerDependencies": {
-    "@json-render/core": "^0.19.0",
-    "@json-render/react": "^0.19.0",
-    "@json-render/shadcn": "^0.19.0",
+    "@json-render/core": "^0.19.0 || ^0.23.0",
+    "@json-render/react": "^0.19.0 || ^0.23.0",
+    "@json-render/shadcn": "^0.19.0 || ^0.23.0",
     "zod": "^4.0.0",
     "react": "^18 || ^19"
   },
@@ -45,5 +46,6 @@
   },
   "dependencies": {
     "recharts": "^3.8.0"
-  }
+  },
+  "license": "MIT"
 }
