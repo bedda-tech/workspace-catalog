@@ -47,5 +47,13 @@
   "dependencies": {
     "recharts": "^3.8.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://github.com/bedda-tech/workspace-catalog#readme",
+  "bugs": {
+    "url": "https://github.com/bedda-tech/workspace-catalog/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }
