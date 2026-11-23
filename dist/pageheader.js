@@ -35,7 +35,7 @@ export const pageHeaderComponentDefinition = {
         "Text + Badge + Stack. Put Button elements as children for the action row (e.g. \"New\", \"Share\"); " +
         "omit children for a header with no actions.",
     example: {
-        title: "Barberist launch tracker",
+        title: "Spring launch tracker",
         subtitle: "Pilot rollout across 3 locations",
         badgeText: "Live",
         badgeVariant: "secondary",

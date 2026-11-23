@@ -37,7 +37,7 @@ export declare const catalog: import("@json-render/core").Catalog<{
             readonly slots: string[];
             readonly description: string;
             readonly example: {
-                readonly title: "Barberist launch tracker";
+                readonly title: "Spring launch tracker";
                 readonly subtitle: "Pilot rollout across 3 locations";
                 readonly badgeText: "Live";
                 readonly badgeVariant: "secondary";
