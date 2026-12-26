@@ -16,14 +16,16 @@
  * Import from "@bedda/workspace-catalog/react" in client code only; the root export stays
  * server-safe (the catalog is plain data + zod, no React).
  */
+import { createElement, lazy, Suspense } from "react";
 import { defineRegistry } from "@json-render/react";
+import type { BaseComponentProps } from "@json-render/react";
 import { shadcnComponents as impl } from "@json-render/shadcn";
 import { catalog } from "./catalog.js";
 import { Board } from "./board-react.js";
 import { Table } from "./table-react.js";
 import { DataTableDetail, DataTablePreview } from "./datatable-react.js";
 import { PageHeader } from "./pageheader-react.js";
-import { Chart } from "./chart-react.js";
+import type { ChartProps } from "./chart.js";
 import type {
   AnswerParams,
   NavigateParams,
@@ -31,6 +33,28 @@ import type {
   UpdatePageParams,
   DeletePageParams,
 } from "./actions.js";
+
+/**
+ * Chart pulls in the charting library (~100 KB compressed). Load it only when a chart is
+ * actually drawn, so surfaces that never render one do not download it. The placeholder
+ * has the chart's height so nothing jumps when it resolves.
+ */
+const LazyChart = lazy(() => import("./chart-react.js").then((m) => ({ default: m.Chart })));
+
+function Chart(p: BaseComponentProps<ChartProps>) {
+  const height = p.props.height ?? 200;
+  return createElement(
+    Suspense,
+    {
+      fallback: createElement("div", {
+        style: { height },
+        className: "w-full animate-pulse rounded-md border border-border bg-muted/40",
+        "aria-hidden": true,
+      }),
+    },
+    createElement(LazyChart, p),
+  );
+}
 
 export interface SurfaceHandlers {
   /** Commit a decision. Familiar: send `[ask:<id>] <json>` through chat. Nozio: write page data. */
